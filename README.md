@@ -1,180 +1,127 @@
-Student Result Processing System
+# 🎓 Student Result Processing System
 
-1. Project Introduction
+A Java-based Student Result Processing System developed using **Java Swing GUI**. This application helps manage student academic records, calculate results, generate grades, and maintain student rankings.
 
-The Student Result Processing System is a console-based Java application developed to manage student academic results. It accepts student details and marks in five subjects and automatically calculates total marks, percentage, grade, CGPA and class rank.
+## 📌 Project Overview
 
-The system also provides file-handling facilities to save all student records and generate individual report cards.
+The Student Result Processing System is a desktop-based application designed to simplify student result management.
 
-2. Objectives
+It allows users to enter student details and subject marks, automatically calculates total marks, percentage, grade, CGPA, and rank, and displays the results in a graphical table.
 
-- To accept student details and subject marks.
-- To calculate total marks and percentage.
-- To calculate grades and CGPA automatically.
-- To display class rankings based on total marks.
-- To save student records using file handling.
-- To generate individual student report cards.
-- To reduce manual work and calculation errors.
+The application also provides file handling functionality to save and load student records and generate individual report cards.
 
-3. Features
+## ✨ Features
 
-1. Add Student Result
-2. Display Class Results
-3. Calculate Total and Percentage
-4. Calculate Grade and CGPA
-5. Generate Class Rank
-6. Save All Results
-7. Load Saved Results
-8. Generate Individual Report Card
+- **Add Student Records:** Enter student name, roll number, and subject-wise marks.
+- **Automatic Calculation:** Calculate total marks and percentage.
+- **Grade Calculation:** Automatically assign grades based on percentage.
+- **CGPA Calculation:** Calculate CGPA based on percentage.
+- **Student Ranking:** Automatically calculate student ranks.
+- **Display Results:** Display student records in a JTable.
+- **Save Results:** Store all student records in a text file.
+- **Load Results:** Retrieve previously saved student records.
+- **Individual Report Card:** Generate and save individual student report cards.
+- **Input Validation:** Prevent invalid marks and duplicate roll numbers.
+- **GUI Interface:** User-friendly graphical interface using Java Swing.
 
-4. Subjects
+## 🛠️ Technologies Used
 
-The system considers five subjects, each carrying 100 marks:
+- **Java** – Core programming language
+- **Java Swing** – Graphical User Interface
+- **AWT** – GUI components and layouts
+- **JTable** – Displaying student results
+- **File Handling** – Reading and writing student records
+- **Exception Handling** – Handling invalid inputs and file errors
 
-- Java
-- Data Structures
-- Operating Systems
-- DBMS
-- Mathematics
+## 📚 Subjects
 
-Maximum Marks: 500
+The system manages marks for the following five subjects:
 
-5. Technologies Used
+1. Java
+2. Data Structures
+3. Operating Systems
+4. DBMS
+5. Mathematics
 
-- Programming Language: Java
-- IDE: Visual Studio Code
-- JDK: Java Development Kit
-- Input: Scanner Class
-- Data Storage: Array and ArrayList
-- File Storage: Text Files
+Each subject carries 100 marks.
 
-6. Java Concepts Used
+## 🧮 Result Calculation
 
-- Classes and Objects
-- Constructors
-- Arrays
-- ArrayList
-- Scanner Class
-- Methods
-- Conditional Statements
-- Loops
-- Sorting
-- Exception Handling
-- File Handling
+- **Total Marks:** Sum of marks obtained in all five subjects.
+- **Percentage:** Total Marks / 5
+- **CGPA:** Percentage / 9.5 (maximum 10)
+- **Grade:** Calculated according to the percentage.
+- **Rank:** Assigned according to total marks obtained.
 
-7. Calculation Logic
+### Grade Criteria
 
-Total Marks: Sum of marks obtained in all five subjects.
+| Percentage | Grade |
+|---|---|
+| 90–100 | A+ |
+| 80–89 | A |
+| 70–79 | B |
+| 60–69 | C |
+| 50–59 | D |
+| 40–49 | E |
+| Below 40 | F |
 
-Percentage: Total Marks / 5.
+## 💻 How to Run the Project
 
-CGPA: Percentage / 9.5 (maximum 10).
+### Prerequisites
 
-Grade Calculation:
+- Java JDK installed
+- Visual Studio Code or any Java IDE
 
-Percentage| Grade
-90–100| A+
-80–89.99| A
-70–79.99| B
-60–69.99| C
-50–59.99| D
-40–49.99| E
-Below 40| F
+### Steps
 
-Note: These are demonstration grading rules. The official college grading scheme should be used if prescribed.
+1. Clone this repository:
 
-8. Project Structure
+   ```bash
+   git clone https://github.com/your-username/Student-Result-Processing-System.git
+   ```
 
-Student_Result_Processing_System/
-
-- src/
-  - StudentResultSystem.java
-- README.md
-- .gitignore
-- results.txt (generated after saving results)
-- ReportCard_<roll>.txt (generated report card)
-
-9. How to Run the Project in VS Code
-
-1. Install JDK on your computer.
-2. Install Visual Studio Code.
-3. Install the Extension Pack for Java.
-4. Open the project folder in VS Code.
-5. Open StudentResultSystem.java.
-6. Open Terminal → New Terminal.
-7. Compile the program using:
-
-"javac -d out src/StudentResultSystem.java"
-
-8. Run the program using:
-
-"java -cp out StudentResultSystem"
-
-10. Application Menu
-
-The program displays the following menu:
-
-1. Add Student Result
-2. Display Class Results
-3. Save All Results
-4. Load Saved Results
-5. Save Individual Report Card
-6. Exit
-
-The user can select an option by entering its corresponding number.
-
-11. File Handling
-
-The project uses Java file-handling classes:
-
-- FileWriter
-- PrintWriter
-- FileReader
-- BufferedReader
-
-The "results.txt" file stores all student records, while individual report cards are stored in separate text files.
-
-12. GitHub Upload Instructions
-
-To upload the project to GitHub:
-
-1. Create a new repository on GitHub.
 2. Open the project folder in VS Code.
-3. Open the terminal.
-4. Execute the following commands:
 
-"git init"
+3. Open the Java source file:
 
-"git add ."
+   `StudentResultSystem.java`
 
-"git commit -m "Add Student Result Processing System""
+4. Compile the program:
 
-"git branch -M main"
+   ```bash
+   javac StudentResultSystem.java
+   ```
 
-"git remote add origin https://github.com/YOUR-USERNAME/student-result-processing-system.git"
+5. Run the application:
 
-"git push -u origin main"
+   ```bash
+   java StudentResultSystem
+   ```
 
-Replace YOUR-USERNAME with your GitHub username.
+6. The Student Result Processing System GUI window will open.
 
-13. Expected Outcome
+## 📂 Project Structure
 
-The application successfully accepts student information, calculates academic results, displays class rankings and saves student records and individual report cards using file handling.
+```text
+Student-Result-Processing-System/
+│
+├── StudentResultSystem.java
+├── results.txt
+├── ReportCard_CO2554.txt
+└── README.md
+```
 
-14. Future Enhancements
+*Note: The text files are generated automatically when records are saved.*
 
-- Database connectivity using MySQL.
-- Semester-wise result management.
-- PDF report card generation.
-- Student login system.
-- Search, update and delete student records.
+## 📊 Sample Result
 
-15. Conclusion
-
-The Student Result Processing System demonstrates the practical implementation of Java programming concepts such as object-oriented programming, arrays, ArrayList, methods, sorting, exception handling and file handling.
-
-It provides an efficient way to calculate and manage student academic results through a simple console-based application.
-
-Project Name: Student Result Processing System
-Programming Language: Java
-Application Type: Console-Based Java Mini Project
+| Subject | Marks |
+|---|---:|
+| Java | 98 |
+| Data Structures | 76 |
+| Operating Systems | 56 |
+| DBMS | 56 |
+| Mathematics | 87 |
+| **Total** | **373/500** |
+| **Percentage** | **74.60%** |
+| **Grade** | **B
