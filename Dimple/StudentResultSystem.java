@@ -1,9 +1,12 @@
+
+import java.awt.*;
 import java.io.*;
 import java.util.*;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
-public class StudentResultSystem {
+public class StudentResultSystem extends JFrame {
 
-    static Scanner sc = new Scanner(System.in);
     static ArrayList<Student> students = new ArrayList<>();
 
     static final String FILE_NAME = "results.txt";
@@ -16,16 +19,24 @@ public class StudentResultSystem {
         "Mathematics"
     };
 
-    // Student class
+    JTextField nameField, rollField;
+    JTextField[] marksFields = new JTextField[5];
+
+    DefaultTableModel model;
+    JTable table;
+
+    // Student Class
     static class Student {
+
         String name, roll;
-        int[] marks = new int[5];
+        int[] marks;
         int total = 0;
+        int rank;
         double percentage, cgpa;
         String grade;
-        int rank;
 
         Student(String name, String roll, int[] marks) {
+
             this.name = name;
             this.roll = roll;
             this.marks = marks.clone();
@@ -40,8 +51,9 @@ public class StudentResultSystem {
         }
     }
 
-    // Grade calculation
+    // Grade Calculation
     static String calculateGrade(double p) {
+
         if (p >= 90) return "A+";
         else if (p >= 80) return "A";
         else if (p >= 70) return "B";
@@ -51,62 +63,258 @@ public class StudentResultSystem {
         else return "F";
     }
 
-    // Add student
-    static void addStudent() {
-        System.out.print("Enter Student Name: ");
-        String name = sc.nextLine().trim();
+    // GUI Constructor
+    StudentResultSystem() {
 
-        System.out.print("Enter Roll Number: ");
-        String roll = sc.nextLine().trim();
+        setTitle("Student Result Processing System");
+        setSize(1100, 750);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JPanel main = new JPanel(new BorderLayout(15, 15));
+        main.setBackground(new Color(240, 244, 250));
+        main.setBorder(
+            BorderFactory.createEmptyBorder(15, 20, 15, 20)
+        );
+
+        // Heading
+        JLabel heading = new JLabel(
+            "STUDENT RESULT PROCESSING SYSTEM",
+            JLabel.CENTER
+        );
+
+        heading.setFont(
+            new Font("Arial", Font.BOLD, 26)
+        );
+
+        heading.setForeground(new Color(30, 55, 100));
+
+        main.add(heading, BorderLayout.NORTH);
+
+        // Student Input Panel
+        JPanel inputPanel = new JPanel(
+            new GridLayout(7, 2, 10, 8)
+        );
+
+        inputPanel.setBackground(Color.WHITE);
+
+        inputPanel.setBorder(
+            BorderFactory.createTitledBorder("Student Details")
+        );
+
+        nameField = new JTextField();
+        rollField = new JTextField();
+
+        inputPanel.add(new JLabel("Student Name:"));
+        inputPanel.add(nameField);
+
+        inputPanel.add(new JLabel("Roll Number:"));
+        inputPanel.add(rollField);
+
+        for (int i = 0; i < 5; i++) {
+
+            marksFields[i] = new JTextField();
+
+            inputPanel.add(new JLabel(subjects[i] + ":"));
+            inputPanel.add(marksFields[i]);
+        }
+
+        // Buttons
+        JPanel buttonPanel = new JPanel(
+            new GridLayout(2, 3, 10, 10)
+        );
+
+        buttonPanel.setBackground(
+            new Color(240, 244, 250)
+        );
+
+        JButton addButton = new JButton("Add Student");
+        JButton displayButton = new JButton("Display Results");
+        JButton saveButton = new JButton("Save Results");
+        JButton loadButton = new JButton("Load Results");
+        JButton reportButton = new JButton("Report Card");
+        JButton exitButton = new JButton("Exit");
+
+        JButton[] buttons = {
+            addButton,
+            displayButton,
+            saveButton,
+            loadButton,
+            reportButton,
+            exitButton
+        };
+
+        for (JButton b : buttons) {
+
+            b.setFont(new Font("Arial", Font.BOLD, 14));
+            b.setBackground(new Color(40, 90, 160));
+            b.setForeground(Color.WHITE);
+            b.setFocusPainted(false);
+
+            buttonPanel.add(b);
+        }
+
+        // Results Table
+        String[] columns = {
+            "Roll No",
+            "Name",
+            "Total",
+            "Percentage",
+            "Grade",
+            "CGPA",
+            "Rank"
+        };
+
+        model = new DefaultTableModel(columns, 0) {
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        table = new JTable(model);
+
+        table.setRowHeight(28);
+        table.setFont(new Font("Arial", Font.PLAIN, 13));
+
+        table.getTableHeader().setFont(
+            new Font("Arial", Font.BOLD, 13)
+        );
+
+        JScrollPane scrollPane = new JScrollPane(table);
+
+        scrollPane.setBorder(
+            BorderFactory.createTitledBorder("Class Results")
+        );
+
+        // Top Panel: Input + Buttons
+        JPanel topPanel = new JPanel(
+            new BorderLayout(10, 10)
+        );
+
+        topPanel.add(inputPanel, BorderLayout.CENTER);
+        topPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        // Center Panel: Top Panel + Results Table
+        JPanel centerPanel = new JPanel(
+            new BorderLayout(10, 10)
+        );
+
+        centerPanel.add(topPanel, BorderLayout.NORTH);
+        centerPanel.add(scrollPane, BorderLayout.CENTER);
+
+        main.add(centerPanel, BorderLayout.CENTER);
+
+        add(main);
+
+        // Button Actions
+        addButton.addActionListener(e -> addStudent());
+
+        displayButton.addActionListener(e -> displayResults());
+
+        saveButton.addActionListener(e -> saveResults());
+
+        loadButton.addActionListener(e -> loadResults());
+
+        reportButton.addActionListener(e -> saveReportCard());
+
+        exitButton.addActionListener(e -> {
+            dispose();
+        });
+    }
+
+    // Add Student
+    void addStudent() {
+
+        String name = nameField.getText().trim();
+        String roll = rollField.getText().trim();
 
         if (name.isEmpty() || roll.isEmpty()) {
-            System.out.println("Name and roll number cannot be empty!");
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Please enter student name and roll number!"
+            );
+
             return;
         }
 
         for (Student s : students) {
+
             if (s.roll.equalsIgnoreCase(roll)) {
-                System.out.println("Roll number already exists!");
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Roll number already exists!"
+                );
+
                 return;
             }
         }
 
         int[] marks = new int[5];
 
-        for (int i = 0; i < 5; i++) {
-            while (true) {
-                System.out.print("Enter marks in " + subjects[i] + ": ");
+        try {
 
-                try {
-                    int m = Integer.parseInt(sc.nextLine());
+            for (int i = 0; i < 5; i++) {
 
-                    if (m >= 0 && m <= 100) {
-                        marks[i] = m;
-                        break;
-                    } else {
-                        System.out.println("Enter marks between 0 and 100!");
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("Enter valid numeric marks!");
+                marks[i] = Integer.parseInt(
+                    marksFields[i].getText().trim()
+                );
+
+                if (marks[i] < 0 || marks[i] > 100) {
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Enter marks between 0 and 100!"
+                    );
+
+                    return;
                 }
             }
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Please enter valid numeric marks!"
+            );
+
+            return;
         }
 
         students.add(new Student(name, roll, marks));
-        updateRanks();
 
-        System.out.println("Student result added successfully!");
+        updateRanks();
+        displayResults();
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Student result added successfully!"
+        );
+
+        // Clear Input Fields
+        nameField.setText("");
+        rollField.setText("");
+
+        for (JTextField f : marksFields) {
+            f.setText("");
+        }
     }
 
-    // Calculate rank
-    static void updateRanks() {
-        students.sort((a, b) ->
-            Integer.compare(b.total, a.total));
+    // Calculate Rank
+    void updateRanks() {
+
+        students.sort(
+            (a, b) -> Integer.compare(b.total, a.total)
+        );
 
         int rank = 0;
         int previousTotal = -1;
 
         for (int i = 0; i < students.size(); i++) {
+
             Student s = students.get(i);
 
             if (s.total != previousTotal) {
@@ -118,42 +326,41 @@ public class StudentResultSystem {
         }
     }
 
-    // Display results
-    static void displayResults() {
-        if (students.isEmpty()) {
-            System.out.println("No student records found!");
-            return;
-        }
+    // Display Results
+    void displayResults() {
 
         updateRanks();
 
-        System.out.println("\n========== CLASS RESULTS ==========");
-
-        System.out.printf(
-            "%-10s %-18s %-8s %-12s %-7s %-7s %-5s%n",
-            "Roll No", "Name", "Total",
-            "Percentage", "Grade", "CGPA", "Rank"
-        );
+        model.setRowCount(0);
 
         for (Student s : students) {
-            System.out.printf(
-                "%-10s %-18s %-8d %-11.2f%% %-7s %-7.2f %-5d%n",
-                s.roll, s.name, s.total,
-                s.percentage, s.grade, s.cgpa, s.rank
-            );
+
+            model.addRow(new Object[] {
+
+                s.roll,
+                s.name,
+                s.total + "/500",
+                String.format("%.2f%%", s.percentage),
+                s.grade,
+                String.format("%.2f", s.cgpa),
+                s.rank
+            });
         }
     }
 
-    // Save all results
-    static void saveResults() {
+    // Save All Results
+    void saveResults() {
+
         updateRanks();
 
         try (PrintWriter out =
             new PrintWriter(new FileWriter(FILE_NAME))) {
 
             for (Student s : students) {
-                out.println(s.roll + "|" +
-                    s.name.replace("|", " "));
+
+                out.println(
+                    s.roll + "|" + s.name.replace("|", " ")
+                );
 
                 for (int m : s.marks) {
                     out.print(m + " ");
@@ -162,19 +369,32 @@ public class StudentResultSystem {
                 out.println();
             }
 
-            System.out.println("Results saved successfully!");
+            JOptionPane.showMessageDialog(
+                this,
+                "Results saved successfully!"
+            );
 
         } catch (IOException e) {
-            System.out.println("File saving error: " + e.getMessage());
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error saving results!"
+            );
         }
     }
 
-    // Load results
-    static void loadResults() {
+    // Load Saved Results
+    void loadResults() {
+
         File file = new File(FILE_NAME);
 
         if (!file.exists()) {
-            System.out.println("No saved file found!");
+
+            JOptionPane.showMessageDialog(
+                this,
+                "No saved file found!"
+            );
+
             return;
         }
 
@@ -186,12 +406,17 @@ public class StudentResultSystem {
             String details;
 
             while ((details = br.readLine()) != null) {
+
                 String marksLine = br.readLine();
 
-                if (marksLine == null) break;
+                if (marksLine == null) {
+                    break;
+                }
 
                 String[] info = details.split("\\|", 2);
-                String[] values = marksLine.trim().split("\\s+");
+
+                String[] values =
+                    marksLine.trim().split("\\s+");
 
                 if (info.length != 2 || values.length != 5) {
                     continue;
@@ -200,7 +425,12 @@ public class StudentResultSystem {
                 int[] marks = new int[5];
 
                 for (int i = 0; i < 5; i++) {
+
                     marks[i] = Integer.parseInt(values[i]);
+
+                    if (marks[i] < 0 || marks[i] > 100) {
+                        throw new NumberFormatException();
+                    }
                 }
 
                 students.add(
@@ -209,116 +439,125 @@ public class StudentResultSystem {
             }
 
             updateRanks();
-            System.out.println("Records loaded successfully!");
+            displayResults();
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Records loaded successfully!"
+            );
 
         } catch (IOException | NumberFormatException e) {
-            System.out.println("Error loading file: " + e.getMessage());
+
+            students.clear();
+            displayResults();
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error loading file!"
+            );
         }
     }
 
-    // Save individual report card
-    static void saveReportCard() {
+    // Save Individual Report Card
+    void saveReportCard() {
+
         if (students.isEmpty()) {
-            System.out.println("No student records found!");
+
+            JOptionPane.showMessageDialog(
+                this,
+                "No student records found!"
+            );
+
             return;
         }
 
-        System.out.print("Enter Roll Number: ");
-        String roll = sc.nextLine().trim();
+        String roll = JOptionPane.showInputDialog(
+            this,
+            "Enter Student Roll Number:"
+        );
+
+        if (roll == null || roll.trim().isEmpty()) {
+            return;
+        }
 
         updateRanks();
 
         for (Student s : students) {
-            if (s.roll.equalsIgnoreCase(roll)) {
+
+            if (s.roll.equalsIgnoreCase(roll.trim())) {
 
                 String safeRoll = s.roll.replaceAll(
                     "[^a-zA-Z0-9_-]", "_"
                 );
 
-                String fileName = "ReportCard_" + safeRoll + ".txt";
+                String fileName =
+                    "ReportCard_" + safeRoll + ".txt";
 
                 try (PrintWriter out =
                     new PrintWriter(new FileWriter(fileName))) {
 
-                    out.println("======= STUDENT REPORT CARD =======");
+                    out.println(
+                        "======= STUDENT REPORT CARD ======="
+                    );
+
                     out.println("Name: " + s.name);
                     out.println("Roll Number: " + s.roll);
 
                     for (int i = 0; i < 5; i++) {
-                        out.println(subjects[i] + ": " + s.marks[i]);
+
+                        out.println(
+                            subjects[i] + ": " + s.marks[i]
+                        );
                     }
 
                     out.println("Total: " + s.total + "/500");
-                    out.printf("Percentage: %.2f%%%n", s.percentage);
+
+                    out.printf(
+                        "Percentage: %.2f%%%n",
+                        s.percentage
+                    );
+
                     out.println("Grade: " + s.grade);
-                    out.printf("CGPA: %.2f%n", s.cgpa);
+
+                    out.printf(
+                        "CGPA: %.2f%n",
+                        s.cgpa
+                    );
+
                     out.println("Rank: " + s.rank);
 
-                    System.out.println(
+                    JOptionPane.showMessageDialog(
+                        this,
                         "Report card saved as " + fileName
                     );
 
                 } catch (IOException e) {
-                    System.out.println("Error saving report!");
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Error saving report card!"
+                    );
                 }
 
                 return;
             }
         }
 
-        System.out.println("Student not found!");
+        JOptionPane.showMessageDialog(
+            this,
+            "Student not found!"
+        );
     }
 
-    // Main menu
-    static void showMenu() {
-        System.out.println("\n==================================");
-        System.out.println(" STUDENT RESULT PROCESSING SYSTEM");
-        System.out.println("==================================");
-        System.out.println("1. Add Student Result");
-        System.out.println("2. Display Class Results");
-        System.out.println("3. Save All Results");
-        System.out.println("4. Load Saved Results");
-        System.out.println("5. Save Individual Report Card");
-        System.out.println("6. Exit");
-        System.out.print("Enter Your Choice: ");
-    }
-
+    // Main Method
     public static void main(String[] args) {
 
-        while (true) {
-            showMenu();
+        SwingUtilities.invokeLater(() -> {
 
-            String choice = sc.nextLine();
+            StudentResultSystem gui =
+                new StudentResultSystem();
 
-            switch (choice) {
-                case "1":
-                    addStudent();
-                    break;
-
-                case "2":
-                    displayResults();
-                    break;
-
-                case "3":
-                    saveResults();
-                    break;
-
-                case "4":
-                    loadResults();
-                    break;
-
-                case "5":
-                    saveReportCard();
-                    break;
-
-                case "6":
-                    System.out.println("Thank you!");
-                    sc.close();
-                    return;
-
-                default:
-                    System.out.println("Invalid choice!");
-            }
-        }
+            gui.setVisible(true);
+        });
     }
 }
